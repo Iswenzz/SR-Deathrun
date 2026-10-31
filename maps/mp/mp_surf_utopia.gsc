@@ -3,7 +3,6 @@
 
 main()
 {
-	sr\api\_map::surf();
 	sr\api\_map::swapTargetname("trigger_endmap", "endmap_trig");
 	sr\api\_deathrun::createNormalWays("Normal Way;");
 	maps\mp\_load::main();

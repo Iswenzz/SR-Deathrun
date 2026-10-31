@@ -188,8 +188,6 @@ getMode()
 		return self.sr_mode;
 	if (isDefined(self.sr_mode_force))
 		return self.sr_mode_force;
-	if (isSurf())
-		return "CS";
 	return "210";
 }
 
