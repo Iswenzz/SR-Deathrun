@@ -8,7 +8,6 @@ main()
 	level.files["race"] = fmt(PATH_Mod("sr/data/race/%s.txt"), level.map);
 
 	level.racePoints = [];
-	level.raceEndTrig = getEnt("endmap_trig", "targetname");
 	level.racePlayersFinished = [];
 
 	event("map", ::race);
@@ -25,6 +24,8 @@ race()
 	load();
 
 	level waittill("round_started");
+	// Many maps make their end trigger in script, after this mod has started.
+	level.raceEndTrig = getEnt("endmap_trig", "targetname");
 	if (level.freeRun || !level.racePoints.size || !isDefined(level.raceEndTrig))
 		return;
 
