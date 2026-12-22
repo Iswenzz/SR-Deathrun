@@ -2306,10 +2306,7 @@ if(level.step4 == true)
 }
 	else
 	{
-	while(1)
-    {
-        a delete();
-    }
+	a delete();
 	}
 }
 

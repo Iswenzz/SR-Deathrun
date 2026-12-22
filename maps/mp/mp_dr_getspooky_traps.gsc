@@ -134,7 +134,7 @@ trap2(ents){
       wait .001;
     }
 
-    TriggerFX(SpawnFX(level.explo, ents[rnd]["model"].origin));
+    playFX(level.explo, ents[rnd]["model"].origin);
     RadiusDamage(ents[rnd]["model"].origin, 300, 300, 50);
     Earthquake( 0.5, .2, ents[rnd]["model"].origin, 300 );
     ents thread trap2_ext(ents, rnd);

@@ -35,6 +35,7 @@ sniper()
 
 
 	level.enter_snip = getent ("trigg_sniper" , "targetname");
+	fx = undefined;
 for(;;)
 {
 	level.enter_snip waittill ("trigger" , jumper);
@@ -52,7 +53,8 @@ for(;;)
 	mreza_s show();
 
 	ambientPlay("mario_ambient3");
-	fx = PlayLoopedFX( level._effect["snijeg_crveni2"], 1, ambient_fx.origin );
+	if (!isDefined(fx))
+		fx = PlayLoopedFX( level._effect["snijeg_crveni2"], 1, ambient_fx.origin );
 
 thread aktiv_teleport_snip();
 jumper thread jumper_snip();

@@ -602,8 +602,9 @@ wallrun()
 			air moveto(lastorigin.origin, 1);
 			air rotateto(lastorigin.angles, 1);
 			air waittill("movedone");
-			player unlink();
-			//player setplayerangles(0,0,0);
+			if (isDefined(player))
+				player unlink();
+			air delete();
 		//}
 	}
 }

@@ -847,6 +847,7 @@ knife()
     jump = getEnt( "acti_knife", "targetname" );
     acti = getEnt( "jump_knife", "targetname" );
 	fire_fx = getEnt( "knife_fire", "targetname" );
+	fire = undefined;
 
 	while(1)
 	{
@@ -854,7 +855,8 @@ knife()
 		if( !isDefined( level.knife_trig ) && isDefined( level.activ ) && isAlive( level.activ ) )
         	return;
 
-		playLoopedFX( level.fire_blue2, 0.05, fire_fx.origin);
+		if( !isDefined( fire ) )
+			fire = playLoopedFX( level.fire_blue2, 0.05, fire_fx.origin);
 
         player SetPlayerAngles( jump.angles );
         player setOrigin( jump.origin );
