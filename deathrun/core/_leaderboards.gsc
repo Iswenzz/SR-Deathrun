@@ -317,12 +317,13 @@ saveEntry(entry)
 	SQL_BindParam(request, entry["way"], level.MYSQL_TYPE_STRING);
 	SQL_BindParam(request, entry["tas"], level.MYSQL_TYPE_LONG);
 	SQL_Execute(request);
-	AsyncWait(request);
+	saved = AsyncWait(request) == 2;
 
 	affected = SQL_AffectedRows(request);
 	SQL_Free(request);
 
-	if (!affected)
+	// Only when the update ran and found no row: after a failed one the row may well be there.
+	if (saved && !affected)
 	{
 		request = SQL_Prepare("INSERT INTO leaderboards (map, time, name, mode, way, player, run, tas, date) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW())");
 		SQL_BindParam(request, entry["map"], level.MYSQL_TYPE_STRING);
@@ -334,10 +335,16 @@ saveEntry(entry)
 		SQL_BindParam(request, entry["run"], level.MYSQL_TYPE_STRING);
 		SQL_BindParam(request, entry["tas"], level.MYSQL_TYPE_LONG);
 		SQL_Execute(request);
-		AsyncWait(request);
+		saved = AsyncWait(request) == 2;
 		SQL_Free(request);
 	}
 	critical_release("mysql");
+
+	if (saved)
+		return;
+	comPrintLn("Leaderboard entry not saved: %s %s %s %s %d", entry["map"], entry["player"], entry["mode"], entry["way"], entry["time"].origin);
+	if (isDefined(self))
+		self iPrintLnBold("^1Database error, your time was not saved!");
 }
 
 addMode(mode)

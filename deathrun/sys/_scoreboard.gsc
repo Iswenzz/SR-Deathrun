@@ -106,12 +106,12 @@ save()
 		SQL_BindParam(request, level.map, level.MYSQL_TYPE_STRING);
 		SQL_BindParam(request, score["id"], level.MYSQL_TYPE_STRING);
 		SQL_Execute(request);
-		AsyncWait(request);
+		saved = AsyncWait(request) == 2;
 
 		affected = SQL_AffectedRows(request);
 		SQL_Free(request);
 
-		if (!affected)
+		if (saved && !affected)
 		{
 			request = SQL_Prepare("INSERT INTO scores (map, player, name, score, value) VALUES (?, ?, ?, ?, ?)");
 			SQL_BindParam(request, level.map, level.MYSQL_TYPE_STRING);
