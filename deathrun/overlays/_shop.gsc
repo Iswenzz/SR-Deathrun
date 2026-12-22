@@ -156,7 +156,7 @@ menu_PartyMode(points)
 	if (!self canBuy(points))
 		return;
 
-	alias = fmt("end_map%d", randomIntRange(1, 9));
+	alias = fmt("end_map%d", randomIntRange(1, 10));
 	thread sr\core\_music::playAmbient(alias);
 
 	self message(fmt("%s ^5throw a party !!!", self.name));

@@ -118,7 +118,7 @@ endRound(text, team)
 
 endMusic()
 {
-	alias = fmt("end_map%d", randomIntRange(1, 9));
+	alias = fmt("end_map%d", randomIntRange(1, 10));
 	thread sr\core\_music::playSequence(alias);
 }
 
