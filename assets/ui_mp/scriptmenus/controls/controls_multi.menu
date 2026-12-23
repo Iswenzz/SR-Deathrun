@@ -54,6 +54,7 @@
 		BUTTON_BIND(18, "RTD", "+actionslot 2", ;)
 		BUTTON_BIND(19, "Insertion", "+actionslot 3", ;)
 		BUTTON_BIND(20, "Shop", "+actionslot 4", ;)
+		BUTTON_BIND(21, "Inspect Weapon", "openscriptmenu -1 inspect", ;)
 
 		BUTTON_KEYBINDHELP
 	}
