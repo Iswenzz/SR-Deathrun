@@ -8,14 +8,23 @@ Not every round plays the same — at random, a round may launch in an alternate
 
 Players who die can spawn as a ghost and keep running the course, using the time to practise without affecting the live round. Per-map leaderboards and personal bests track your progress across every course, and demo playback lets you watch the current world record with slow motion and rewind to study any run in detail.
 
+## Inventory
+* Items — 72 weapons, 36 knives, 23 characters, 10 gloves, 33 effects and 34 animated sprays to unlock
+* Cases — 6 cases with common, rare, epic and legendary items, and their odds shown
+* Shop — Buy the item you want directly with coins
+* Coins — Earned by playing, gaining XP and setting world records, more when you beat someone else's
+
 ## Documentation
 * [API](https://github.com/Iswenzz/SR-Dev/blob/master/docs/deathrun.md)
 
 ## Installation
-Download the repository and extract it to your CoD4 ``/mods/sr_deathrun`` directory. Then navigate to ``scripts`` and run ``build_iwds.sh`` to build the IWDs, followed by ``build.sh`` to compile mod.ff.
+Download the repository and extract it to your CoD4 ``/mods/sr_deathrun`` directory. Then navigate to ``scripts`` and run, in this order:
+1. ``build.sh`` to compile mod.ff
+2. ``build_zones.sh`` to build the mod's own ``common_mp``, ``localized_common_mp`` and ``code_post_gfx_mp``
+3. ``build_iwds.sh`` to build the IWDs
 
 ## Requirements
-Before running the mod, install ``SR-CoD4x`` with ``gsclib`` and set up a ``MariaDB`` database. Once all three are in place, launch the server with start.sh.
+Before running the mod, install ``SR-CoD4x`` with ``gsclib`` and set up a ``MariaDB`` database with the tables of ``deathrun.sql``. Once all three are in place, launch the server with start.sh.
 
 ## Building
 _Pre-Requisites:_
