@@ -302,7 +302,7 @@ saveEntry(entry)
 	if (placement <= 3)
 		self thread sr\core\_demo::recordSave();
 	if (placement == 1 && !self isTie(entry, entries))
-		self thread worldRecord(entry);
+		self thread worldRecord(entry, entries[0]);
 
 	critical_enter("mysql");
 
@@ -470,13 +470,16 @@ getWorldRecord(mode, way)
 	return deathrun\core\_run::formatTime(entries[0]["time"]);
 }
 
-worldRecord(entry)
+// The previous record is the one this run beat, undefined on a board's first run.
+worldRecord(entry, previous)
 {
 	if (self sr\sys\_admins::isTAS())
 		return;
 
 	way = getLeaderboardName(entry["mode"], entry["way"]);
 	index = getLeaderboardIndex(entry["mode"], entry["way"], entry["tas"]);
+
+	self giveRecordCoins(entry, previous);
 
 	message = fmt("^5New ^2WR ^7on ^6%s ^2%s ^7By ^5%s", entry["mode"], way, self.shortName);
 	iPrintLnBold(message);
@@ -492,6 +495,13 @@ worldRecord(entry)
 	wait 1;
 	if (deathrun\core\_demo::addSpeedrunDemo(entry))
 		level.demos[index] = entry;
+}
+
+// The full reward is for a time that beats someone else: a first run or a better own time is worth less.
+giveRecordCoins(entry, previous)
+{
+	beaten = isDefined(previous) && previous["player"] != entry["player"];
+	self thread sr\core\_inventory::giveCoins(Ternary(beaten, 300, 100), "World Record");
 }
 
 effects()

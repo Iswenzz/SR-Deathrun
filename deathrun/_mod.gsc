@@ -28,12 +28,12 @@ main()
 	sr\commands\_player::main();
 	sr\commands\_portal::main();
 	sr\commands\_vote::main();
-	sr\core\_assets::main();
 	sr\core\_cheat::main();
 	sr\core\_q3::main();
 	sr\core\_demo::main();
 	sr\core\_hide::main();
 	sr\core\_insertion::main();
+	sr\core\_inventory::main();
 	sr\core\_killcam::main();
 	sr\core\_minigames::main();
 	sr\core\_modes::main();
@@ -62,7 +62,8 @@ main()
 	sr\huds\_viewkick::main();
 	sr\huds\_voice::main();
 	sr\huds\_weapons::main();
-	sr\menus\_customize::main();
+	sr\menus\_inventory::main();
+	sr\menus\_shop::main();
 	sr\menus\_vote::main();
 	sr\modes\_debug::main();
 	sr\modes\_practise::main();
