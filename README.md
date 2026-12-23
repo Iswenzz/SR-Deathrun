@@ -9,7 +9,7 @@ Not every round plays the same — at random, a round may launch in an alternate
 Players who die can spawn as a ghost and keep running the course, using the time to practise without affecting the live round. Per-map leaderboards and personal bests track your progress across every course, and demo playback lets you watch the current world record with slow motion and rewind to study any run in detail.
 
 ## Inventory
-* Items — 72 weapons, 36 knives, 23 characters, 10 gloves, 33 effects and 34 animated sprays to unlock
+* Items — 71 weapons, 36 knives, 23 characters, 10 gloves, 33 effects and 34 animated sprays to unlock
 * Cases — 6 cases with common, rare, epic and legendary items, and their odds shown
 * Shop — Open the cases with coins
 * Unlock keys — Unlock the item of your choice
