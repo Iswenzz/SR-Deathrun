@@ -99,30 +99,18 @@ save()
 			|| !score["record"] || score["value"] == record["value"])
 			continue;
 
-		request = SQL_Prepare("UPDATE scores SET player = ?, name = ?, value = ? WHERE map = ? AND score = ?");
+		// One row per map and score through the unique key, replaced by a better value only.
+		better = Ternary(score["id"] == "time", "VALUES(value) < value", "VALUES(value) > value");
+		request = SQL_Prepare("INSERT INTO scores (map, player, name, score, value) VALUES (?, ?, ?, ?, ?) "
+			+ "ON DUPLICATE KEY UPDATE player = IF(" + better + ", VALUES(player), player), "
+			+ "name = IF(" + better + ", VALUES(name), name), value = IF(" + better + ", VALUES(value), value)");
+		SQL_BindParam(request, level.map, level.MYSQL_TYPE_STRING);
 		SQL_BindParam(request, score["playerId"], level.MYSQL_TYPE_STRING);
 		SQL_BindParam(request, score["player"], level.MYSQL_TYPE_STRING);
-		SQL_BindParam(request, score["value"], level.MYSQL_TYPE_LONG);
-		SQL_BindParam(request, level.map, level.MYSQL_TYPE_STRING);
 		SQL_BindParam(request, score["id"], level.MYSQL_TYPE_STRING);
-		SQL_Execute(request);
-		saved = AsyncWait(request) == 2;
-
-		affected = SQL_AffectedRows(request);
+		SQL_BindParam(request, score["value"], level.MYSQL_TYPE_LONG);
+		AsyncStore(request);
 		SQL_Free(request);
-
-		if (saved && !affected)
-		{
-			request = SQL_Prepare("INSERT INTO scores (map, player, name, score, value) VALUES (?, ?, ?, ?, ?)");
-			SQL_BindParam(request, level.map, level.MYSQL_TYPE_STRING);
-			SQL_BindParam(request, score["playerId"], level.MYSQL_TYPE_STRING);
-			SQL_BindParam(request, score["player"], level.MYSQL_TYPE_STRING);
-			SQL_BindParam(request, score["id"], level.MYSQL_TYPE_STRING);
-			SQL_BindParam(request, score["value"], level.MYSQL_TYPE_LONG);
-			SQL_Execute(request);
-			AsyncWait(request);
-			SQL_Free(request);
-		}
 	}
 	critical_release("mysql");
 }

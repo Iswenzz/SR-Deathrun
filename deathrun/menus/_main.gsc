@@ -62,7 +62,8 @@ menu_TAS(arg)
 
 	self cheat();
 	self.cheating = true;
-	sr\sys\_admins::tas(self.name, self.id);
+	if (sr\sys\_admins::tas(self.id, true))
+		self reconnect();
 }
 
 menu_3rdPerson(arg)

@@ -74,8 +74,10 @@ CREATE TABLE `leaderboards` (
   `tas` int NOT NULL DEFAULT '0',
   `date` datetime NOT NULL DEFAULT '2025-01-01 00:00:00',
   PRIMARY KEY (`id`),
+  UNIQUE KEY `leaderboards_player_map_mode_way_tas_key` (`player`, `map`, `mode`, `way`, `tas`),
   KEY `leaderboards_map_mode_way_tas_time_idx` (`map`, `mode`, `way`, `tas`, `time`),
-  KEY `leaderboards_player_idx` (`player`)
+  KEY `leaderboards_player_idx` (`player`),
+  CONSTRAINT `leaderboards_time_check` CHECK (`time` > 0)
 ) ENGINE=InnoDB AUTO_INCREMENT=557 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -97,7 +99,9 @@ CREATE TABLE `pbs` (
   `run` varchar(36) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `date` datetime NOT NULL DEFAULT '2025-01-01 00:00:00',
   PRIMARY KEY (`id`),
-  KEY `pbs_map_player_idx` (`map`, `player`)
+  UNIQUE KEY `pbs_player_map_mode_way_key` (`player`, `map`, `mode`, `way`),
+  KEY `pbs_map_player_idx` (`map`, `player`),
+  CONSTRAINT `pbs_time_check` CHECK (`time` > 0)
 ) ENGINE=InnoDB AUTO_INCREMENT=558 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -134,7 +138,8 @@ CREATE TABLE `scores` (
   `name` varchar(36) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
   `score` varchar(30) CHARACTER SET latin1 COLLATE latin1_swedish_ci NOT NULL,
   `value` int NOT NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `scores_map_score_key` (`map`, `score`)
 ) ENGINE=InnoDB AUTO_INCREMENT=633 DEFAULT CHARSET=latin1;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -152,7 +157,9 @@ CREATE TABLE `inventory` (
   `amount` int NOT NULL DEFAULT '1',
   `date` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `inventory_player_item_key` (`player`, `item`)
+  UNIQUE KEY `inventory_player_item_key` (`player`, `item`),
+  CONSTRAINT `inventory_amount_check` CHECK (`amount` >= 0),
+  CONSTRAINT `inventory_item_check` CHECK (`item` IN ('coins', 'unlock_key') OR `amount` = 1)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
