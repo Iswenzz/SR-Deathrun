@@ -329,23 +329,8 @@ saveEntry(entry)
 	saved = AsyncStore(request);
 	SQL_Free(request);
 
-	// The boards of this server are as old as the map: another one may have stored a better time since.
-	if (saved && record)
-	{
-		request = SQL_Prepare("SELECT player, run FROM leaderboards WHERE map = ? AND mode = ? AND way = ? AND tas = 0 ORDER BY time, date, id LIMIT 1");
-		SQL_BindParam(request, entry["map"], level.MYSQL_TYPE_STRING);
-		SQL_BindParam(request, entry["mode"], level.MYSQL_TYPE_STRING);
-		SQL_BindParam(request, entry["way"], level.MYSQL_TYPE_STRING);
-		SQL_Execute(request);
-		AsyncWait(request);
-		first = SQL_FetchRowDict(request);
-		record = isDefined(first) && first["player"] == entry["player"] && first["run"] == ToString(entry["run"]);
-		SQL_Free(request);
-	}
 	critical_release("mysql");
 
-	if (saved && record)
-		giveRecordCoins(entry, entries[0]);
 	if (saved)
 		return;
 	comPrintLn("Leaderboard entry not saved: %s %s %s %s %d", entry["map"], entry["player"], entry["mode"], entry["way"], entry["time"].origin);
@@ -495,18 +480,6 @@ worldRecord(entry)
 	wait 1;
 	if (deathrun\core\_demo::addSpeedrunDemo(entry))
 		level.demos[index] = entry;
-}
-
-// The previous record is the one this run beat, undefined on a board's first run. The full reward is for a time that
-// beats someone else: a first run or a better own time is worth less.
-giveRecordCoins(entry, previous)
-{
-	coins = Ternary(isDefined(previous) && previous["player"] != entry["player"], 300, 100);
-	// The player may have left while the run was saved
-	if (isDefined(self))
-		self thread sr\core\_inventory::giveCoins(coins, "World Record");
-	else
-		thread sr\core\_inventory::storeAmount(entry["player"], "coins", coins);
 }
 
 effects()
